@@ -1,4 +1,4 @@
-# Python packages and versions of the release run (Python 3.13)
+# versions of the release run (Python 3.13)
 numpy==2.5.3
 pandas==3.0.5
 scipy==1.18.1
