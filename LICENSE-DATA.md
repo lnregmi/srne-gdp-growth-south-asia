@@ -1,6 +1,6 @@
 # Licence of the data and results
 
-* `code/`, `exploratory/`: MIT licence (see `LICENSE`).
+* `code/`: MIT licence (see `LICENSE`).
 * `data/processed/`, `results/`, `PROTOCOL.md`: Creative Commons Attribution 4.0
   International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
   Cite the paper or the Zenodo record when you reuse them.

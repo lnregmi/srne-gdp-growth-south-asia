@@ -1,8 +1,27 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-# rebuilt by the scripts, not committed
-data/processed/nowcast_inputs.pkl
-data/processed/srne_stage1*.csv
-data/processed/srne_gamma*.csv
-data/processed/rq7_stage1.csv
+# intermediate files rebuilt by the scripts
+data/processed/*
+!data/processed/README.md
+!data/processed/global_panel_wdi2025.csv
+!data/processed/pd_curves.csv
+!data/processed/score_weights.csv
+!data/processed/srne_forecasts.csv
+!data/processed/table21_simulation.csv
+!data/processed/table23_global_seedavg.csv
+!data/processed/table26_shap_global.csv
+!data/processed/table27_shap_nepal.csv
+!data/processed/table30_adewale_headtohead.csv
+!data/processed/table31_srne_scores.csv
+!data/processed/table31_srne_scores_seed1.csv
+!data/processed/table31_srne_scores_seed2.csv
+!data/processed/table31_srne_scores_seed3.csv
+!data/processed/table31_srne_scores_seed4.csv
+!data/processed/table32_srne_tests.csv
+!data/processed/table38_nepal_spa.csv
+!data/processed/table40_srne_seed_robustness.csv
+!data/processed/table41_srne_by_country.csv
+!data/processed/table_explain_nepal_levels.csv
+!data/processed/table_explain_regime_weights.csv
+!data/processed/table_explain_score_weight_bands.csv
