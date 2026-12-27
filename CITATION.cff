@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the paper."
+title: "Replication material: Score-driven regime-weighted nonparametric density ensemble learning for calibrated and explainable gross domestic product growth forecasting in South Asia"
+authors:
+  - family-names: Regmi
+    given-names: Loknath
+    affiliation: "Department of Electronics and Computer Engineering, Pulchowk Campus, Institute of Engineering, Tribhuvan University"
+    email: lnregmi046@pcampus.edu.np
+repository-code: "https://github.com/lnregmi/srne-gdp-growth-south-asia"
+date-released: 2026-12-27
+keywords:
+  - GDP growth forecasting
+  - nonparametric ensemble
+  - score-driven model
+  - density forecasting
+  - forecast combination
+  - South Asia

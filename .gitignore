@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# rebuilt by the scripts, not committed
+data/processed/nowcast_inputs.pkl
+data/processed/srne_stage1*.csv
+data/processed/srne_gamma*.csv
+data/processed/rq7_stage1.csv

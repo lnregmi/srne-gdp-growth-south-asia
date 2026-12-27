@@ -1,0 +1,16 @@
+model,MCS_p_sq,MCS_p_crps,in_MCS_sq_10pct,in_MCS_crps_10pct
+OLS,0.173,0.1825,True,True
+RIDGE,0.173,0.1825,True,True
+LASSO,0.173,0.1825,True,True
+BAYES,0.173,0.1825,True,True
+MLP,0.173,0.1825,True,True
+PE,0.173,0.1825,True,True
+RF,0.173,0.1825,True,True
+ERT,0.173,0.1825,True,True
+HGB,0.173,0.1825,True,True
+KNN,0.173,0.1825,True,True
+NPE,0.173,0.1825,True,True
+RW,0.0065,0.004,False,False
+MEAN10,0.0065,0.004,False,False
+COMB,0.173,0.1825,True,True
+COMB_NPE,0.173,0.1825,True,True

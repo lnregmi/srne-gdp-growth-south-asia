@@ -1,0 +1,25 @@
+variant,what,data,status,note
+NESBA v1,"AR base, in-sample residuals, 5 nonparametric learners, Hedge, ACI",Nepal 1985-2023 / 2010-2023,exploratory,
+NESBA v2,Ridge-ARX base,Nepal,exploratory,
+NESBA v2n,"Ridge base, robust scaling",Nepal,exploratory,
+NESBA v3,Cross-fitted residuals + validated gate,Nepal,exploratory,
+Parametric benchmarks,"OLS/Ridge/LASSO/Bayes/Huber/SBL-ARX/MLP ensemble, combination",Nepal,exploratory,
+NPE vs PE single/pooled,"Identical pipeline, learner family swapped",6 South Asian countries,exploratory,
+Distribution ablation,"Gaussian/empirical residual distributions, single learners",6 countries,exploratory,
+Alternatives,"Bagged ridge, kernel time/state ridge, global and kNN combinations",6 countries,exploratory,
+Global panel seed 0,"Pooled PE vs NPE, 214 countries",World 2000-2025,exploratory (run before protocol),
+Nepal nowcast,"NRB monthly features, 3/6/9 months",Nepal 2009-2025,exploratory (run before protocol),
+RQ1 simulation,5 DGPs x 3 n x 200 reps,Simulated,confirmatory (protocol),
+"RQ2 global seeds 0-4, MCS, regions","Seed-averaged, DM plain/NW, MCS",World 2000-2025,confirmatory (protocol),
+RQ3 transfer,Global forecast as Nepal nowcast input,Nepal 2009-2025,confirmatory (protocol),
+RQ4 explanation,"SHAP, partial dependence","Global, Nepal",confirmatory (protocol),
+"SRNE v1 (RQ6), unclipped forecasts",,,superseded,AR benchmark exploded for NRU 1992-93; global CRPS contaminated. Nepal and South Asia scores unchanged by the fix.
+"SRNE v2 (RQ6), forecasts clipped to past 1-99 % growth range",,,reported,"Primary RQ6 result. Ablations reported: equal, global and country inverse-MSE weights."
+RQ7 ARC_NPE,AR + lambda * NPE correction of AR errors,global panel; selected on non-South-Asia countries,not selected,
+RQ7 ARC_PE,AR + lambda * PE correction (control),global panel; selected on non-South-Asia countries,not selected,
+RQ7 SHR,"AR, GAS-NPE, NPE with shrunk country weights",global panel; selected on non-South-Asia countries,not selected,
+RQ7 EQ3,"equal mean of AR, GAS-NPE, NPE",global panel; selected on non-South-Asia countries,not selected,
+RQ7 EQ_ARC,equal mean of ARC-NPE and GAS-NPE,global panel; selected on non-South-Asia countries,selected (development RMSE),
+"RQ8 N-SRNE (primary, fixed in advance)",mean of AR and GAS level + lambda * NPE correction from monthly indicators,"Nepal nowcast h = 3, 6, 9; 2009-2025",reported (did not beat AR),"ablations: A_NPE, A_RIDGE, N_SRNE_RIDGE, ALPHA"
+"Design check, Nigeria",Learners of Adewale et al. (2024) under random and chronological splits; trend-aware hybrid,Nigeria 2000-2021,confirmatory (protocol),
+Explanation of SRNE,Score weights and regime weights from the saved forecasts,World and Nepal 2000-2025,"post hoc (after the confirmatory runs, no new forecast)",
