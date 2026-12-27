@@ -39,6 +39,7 @@ python 07_nepal.py                # Nepal nowcast, monthly SRNE and the SPA test
 python 08_explain.py              # score weights, regime weights, SHAP; Figs. 4 and 5            ~3 min
 python 09_paper_tables.py         # assemble the paper's tables into results/tables/
 python 10_check.py                # compare every rebuilt number with the manuscript
+python 11_redraw_figures.py       # optional: redraw Figs. 2-5 from data/processed in seconds
 ```
 
 Times are for two CPU cores; the release run took 98 minutes in all. Steps 02, 04 and 06 dominate. The out-of-sample

@@ -8,7 +8,8 @@ Modules imported by the numbered scripts:
 | Module | Role |
 |---|---|
 | `_paths.py` | folders of the package, resolved from this file |
-| `_style.py` | matplotlib settings of the figures |
+| `_style.py` | figure style: Times New Roman, one colour per model, panel labels below each panel |
+| `figures.py` | draws Figs. 2-5 from the tables in `data/processed` |
 | `global_panel.py` | loads the WDI files, builds the panel, fits the pooled learners (Table 2 settings) |
 | `nesba.py` | AR benchmark with the order chosen by AIC (`fit_ar`) |
 | `evaluate_tools.py` | CRPS, Diebold-Mariano (plain and Newey-West), model confidence set, combinations |

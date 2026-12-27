@@ -3,7 +3,8 @@
 Fig. 4: score weight of the Student-t level, Student-t against Gaussian level of Nepal, regime weights.
 Fig. 5: Shapley attribution (SHAP) and partial dependence of the random forest on the pooled panel
         and of the random forest of the six-month Nepali nowcast.
-Writes data/processed/score_weights.csv, table_explain_*.csv, table26/27 and results/figures/fig4, fig5.
+Writes data/processed/score_weights.csv, table_explain_*.csv, table26/27, pd_curves.csv and results/figures/fig4, fig5
+(drawn by figures.py).
 """
 import os, sys, pickle
 import numpy as np, pandas as pd
@@ -50,36 +51,6 @@ Q["corr_sd10"] = E[wc].corrwith(E.sd10).values
 Q.to_csv(os.path.join(PROC, "table_explain_regime_weights.csv")); print(len(E), "forecasts"); print(Q.round(3))
 n21 = E[(E.country == "NPL") & (E.year == 2021)][wc].values[0]; print("Nepal 2021", np.round(n21, 3))
 
-apply_style()
-fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.55), layout="constrained", gridspec_kw=dict(width_ratios=[1, 1.25, 1]))
-zz = np.linspace(-6, 6, 400)
-ax[0].plot(zz, (S.NU + 1) / (S.NU + zz ** 2), color="#1f4e9c", lw=1.6, label="Student-$t$, $\\nu=5$")
-ax[0].axhline(1, color="#C0392B", ls="--", lw=1.2, label="Gaussian")
-nep = W[(W.country == "NPL") & W.year.isin([2016, 2017, 2020])]
-ax[0].scatter(nep.z, nep.w, s=22, color="black", zorder=3)
-pos = {2016: (-5.8, 0.78, "left"), 2020: (-5.8, 0.60, "left"), 2017: (5.8, 0.60, "right")}
-for _, r in nep.iterrows():
-    x0, y0, ha = pos[int(r.year)]
-    ax[0].annotate(f"Nepal {int(r.year)}", (r.z, r.w), xytext=(x0, y0), ha=ha, va="center", fontsize=7,
-                   arrowprops=dict(arrowstyle="-", color="0.3", lw=0.6, shrinkA=1, shrinkB=3))
-ax[0].set_xlabel("Standardised error $e_{c,t}/s_{c,t}$ [\u2013]"); ax[0].set_ylabel("Score weight $w_{c,t}$ [\u2013]")
-ax[0].set_xlim(-6, 6); ax[0].set_ylim(0, 1.8); ax[0].legend(loc="upper left", fontsize=7)
-ax[1].plot(NP.year, NP.y, color="black", lw=1.1, marker="o", ms=2.5, label="Realised growth")
-ax[1].plot(NP.year, NP.level_t, color="#1f4e9c", lw=1.6, label="Student-$t$ level")
-ax[1].plot(NP.year, NP.level_gauss, color="#C0392B", lw=1.3, ls="--", label="Gaussian level")
-for yr in (2016, 2020):
-    ax[1].axvspan(yr - 0.5, yr + 0.5, color="0.88", zorder=0)
-ax[1].set_xlabel("Year"); ax[1].set_ylabel("Growth and level [%]"); ax[1].set_ylim(-3.5, 13); ax[1].legend(loc="upper left", fontsize=7)
-xs = np.arange(4); mean = E[wc].mean().values; lo = E[wc].quantile(.05).values; hi = E[wc].quantile(.95).values
-ax[2].errorbar(xs, mean, yerr=[mean - lo, hi - mean], fmt="o", color="#1f4e9c", ms=5, capsize=3, lw=1.2, label="Mean, 5\u201395 % range")
-ax[2].scatter(xs + 0.22, n21, marker="D", s=22, color="#E69F00", edgecolor="black", lw=0.5, zorder=3, label="Nepal 2021")
-ax[2].axhline(0.25, color="0.4", ls=":", lw=1, label="Equal weight")
-ax[2].set_xticks(xs, ["GAS", "GAS-NPE", "GAS-PE", "AR"]); ax[2].set_ylabel("Weight $\\omega_m$ [\u2013]"); ax[2].set_ylim(0.12, 0.34)
-ax[2].legend(loc="lower left", fontsize=7)
-for a, l in zip(ax, "abc"):
-    a.text(0.5, -0.36, f"{l})", transform=a.transAxes, ha="center", va="top", fontsize=9)
-fig.savefig(os.path.join(FIG, "fig4_srne_explanation.png")); plt.close(fig)
-
 # ============================================================ Fig. 5: SHAP and partial dependence
 import shap
 from sklearn.ensemble import RandomForestRegressor
@@ -120,22 +91,14 @@ lo_, hi_ = tr[G.FEATS].quantile(0.01), tr[G.FEATS].quantile(0.99)
 Xc = tr[G.FEATS].clip(lo_, hi_, axis=1).fillna(tr[G.FEATS].median()); mu, sd = Xc.mean(), Xc.std(ddof=0)
 pdg = {f: partial_dependence(rf, Ztr[idx], [G.FEATS.index(f)], grid_resolution=20) for f in ["y1", "m10", "wld1"]}
 
-lab_g = {"y1": "Growth t\u22121", "m10": "10-year mean growth", "wld1": "World growth t\u22121", "reg1": "Regional growth t\u22121",
-         "y2": "Growth t\u22122", "infl1": "Inflation t\u22121 (log)", "sd10": "10-year growth SD", "agri1": "Agriculture growth t\u22121"}
-lab_n = {"credit": "Private credit growth", "tour": "Tourist arrivals growth", "rain": "Monsoon rainfall anomaly",
-         "m2": "Broad money (M2) growth", "y1": "Growth t\u22121", "ind1": "India growth t\u22121", "fxdep": "NPR/USD depreciation"}
-gi = gimp.iloc[:8][::-1]; ni = nimp[::-1]
-fig, ax = plt.subplots(2, 2, figsize=(7.2, 5.6), layout="constrained")
-ax[0, 0].barh([lab_g.get(k, k) for k in gi.index], gi.values, color="#1f5fa6"); ax[0, 0].set_xlabel("Mean |SHAP| [pp]"); ax[0, 0].set_title("Global panel, random forest")
-ax[1, 0].barh([lab_n[k] for k in ni.index], ni.values, color="#b5651d"); ax[1, 0].set_xlabel("Mean |SHAP| [pp]"); ax[1, 0].set_title("Nepal 6-month nowcast, random forest")
-for f, ls, mk in (("y1", "-", "o"), ("m10", "--", "s"), ("wld1", ":", "^")):
-    r = pdg[f]; ax[0, 1].plot(r["grid_values"][0] * sd[f] + mu[f], r["average"][0], ls=ls, marker=mk, ms=3, color="#1f5fa6", label=lab_g[f])
-ax[0, 1].set_xlabel("Predictor value [%]"); ax[0, 1].set_ylabel("Partial dependence of growth [%]"); ax[0, 1].legend(loc="upper left")
-for f, ls, mk, c in (("credit", "-", "o", "#b5651d"), ("rain", "--", "s", "#4a7f3a")):
-    r = pdn[f]; ax[1, 1].plot(r["grid_values"][0], r["average"][0], ls=ls, marker=mk, ms=3, color=c, label=lab_n[f])
-ax[1, 1].set_xlabel("Predictor value [%]"); ax[1, 1].set_ylabel("Partial dependence of growth [%]"); ax[1, 1].legend(loc="upper left")
-for a, t in zip(ax.flat, ["a)", "b)", "c)", "d)"]):
-    a.text(0.5, -0.30, t, transform=a.transAxes, ha="center")
-for a in (ax[0, 1], ax[1, 1]):
-    a.margins(0.05)
-fig.savefig(os.path.join(FIG, "fig5_shap_explanation.png")); plt.close(fig)
+rows = []
+for f in ["y1", "m10", "wld1"]:
+    r = pdg[f]; rows.append(pd.DataFrame(dict(model="global", feature=f, value=r["grid_values"][0] * sd[f] + mu[f], pd=r["average"][0])))
+for f in ["credit", "rain"]:
+    r = pdn[f]; rows.append(pd.DataFrame(dict(model="nepal", feature=f, value=r["grid_values"][0], pd=r["average"][0])))
+pd.concat(rows, ignore_index=True).to_csv(os.path.join(PROC, "pd_curves.csv"), index=False)
+
+import figures
+apply_style()
+for fn, name in ((figures.fig4_srne_explanation, "fig4_srne_explanation"), (figures.fig5_shap_explanation, "fig5_shap_explanation")):
+    fig = fn(PROC); fig.savefig(os.path.join(FIG, name + ".png")); plt.close(fig)

@@ -51,45 +51,7 @@ for c, g in E.groupby("country"):
     rows.append(r)
 pd.DataFrame(rows).set_index("country").to_csv(os.path.join(PROC, "table41_srne_by_country.csv"))
 
-# ---- Fig. 3
-rows = []
-for s in range(5):
-    suf = "" if s == 0 else f"_seed{s}"
-    sa = pd.read_csv(os.path.join(PROC, f"table31_srne_scores{suf}.csv")); sa = sa[sa["sample"] == "South Asia (6)"].set_index("model")
-    for m in ["SRNE", "NPE", "PE", "AR"]:
-        rows.append(dict(seed=s, model=m, RMSE=sa.loc[m, "RMSE"], CRPS=sa.loc[m, "CRPS_regime"]))
-SA = pd.DataFrame(rows).groupby("model")[["RMSE", "CRPS"]].agg(["mean", "min", "max"])
-NP = F[(F.country == "NPL") & (F.year >= 2000)].sort_values("year")
+# ---- Fig. 3 (drawn by figures.py)
+import figures
 apply_style()
-FOC = "#1F4E9E"
-col = {"SRNE": FOC, "NPE": "#7A7A7A", "PE": "#7A7A7A", "AR": "#3D3D3D", "MEAN10": "#7A7A7A"}
-mk = {"SRNE": "o", "NPE": "s", "PE": "D", "AR": "^", "MEAN10": "v"}
-fig, ax = plt.subplots(2, 2, figsize=(7.224, 5.2), layout="constrained")
-order = ["AR", "PE", "NPE", "SRNE"]
-for a, met, xl in ((ax[0, 0], "RMSE", "RMSE [pp]"), (ax[0, 1], "CRPS", "CRPS [pp]")):
-    for i, m in enumerate(order):
-        v = SA.loc[m, met]; lo, hi = max(0.0, v["mean"] - v["min"]), max(0.0, v["max"] - v["mean"])
-        a.errorbar(v["mean"], i, xerr=[[lo], [hi]], fmt=mk[m], color=col[m], ms=6, capsize=2,
-                   mfc=col[m] if m == "SRNE" else "white", mew=1.2)
-        a.text(v["max"] + (0.012 if met == "RMSE" else 0.006), i, f"{v['mean']:.3f}", va="center", fontsize=7, color=col[m])
-    a.set_yticks(range(4)); a.set_yticklabels(order); a.set_xlabel(xl)
-    a.margins(x=0.3, y=0.18); a.grid(axis="x", color="0.9", lw=0.5); a.set_axisbelow(True)
-ax[0, 0].set_title("South Asia, point forecast"); ax[0, 1].set_title("South Asia, density forecast")
-nep = ["PE", "NPE", "SRNE", "MEAN10", "AR"]; a = ax[1, 0]
-for i, m in enumerate(nep):
-    r = np.sqrt(((NP.y - NP[m]) ** 2).mean())
-    a.plot([r], [i], mk[m], color=col[m], ms=6, mfc=col[m] if m == "SRNE" else "white", mew=1.2)
-    a.text(r + 0.012, i, f"{r:.2f}", va="center", fontsize=7, color=col[m])
-a.set_yticks(range(len(nep))); a.set_yticklabels(nep); a.set_xlabel("RMSE [pp]")
-a.margins(x=0.35, y=0.15); a.grid(axis="x", color="0.9", lw=0.5); a.set_axisbelow(True); a.set_title("Nepal, point forecast")
-a = ax[1, 1]
-for yr in (2016, 2017, 2020):
-    a.axvspan(yr - 0.5, yr + 0.5, color="0.92", lw=0)
-a.plot(NP.year, NP.y, "-", color="black", lw=1.3, label="Realised growth")
-a.plot(NP.year, NP.AR, "--", color=col["AR"], lw=1.0, marker="^", ms=3, mfc="white", label="AR")
-a.plot(NP.year, NP.SRNE, "-", color=FOC, lw=1.0, marker="o", ms=3, label="SRNE")
-a.set_xlabel("Year"); a.set_ylabel("Real GDP growth [%]"); a.set_title("Nepal, realised and forecast growth"); a.set_ylim(-3.5, 12)
-a.legend(loc="upper left", fontsize=8, ncols=3, handlelength=1.6, columnspacing=0.8)
-for a_, l_ in zip(ax.flat, "abcd"):
-    a_.text(0.5, -0.30, f"{l_})", transform=a_.transAxes, ha="center", va="top", fontsize=9)
-fig.savefig(os.path.join(FIG, "fig3_accuracy.png")); plt.close(fig)
+fig = figures.fig3_accuracy(PROC); fig.savefig(os.path.join(FIG, "fig3_accuracy.png")); plt.close(fig)
