@@ -1,4 +1,4 @@
-"""Folders of the replication package, resolved from this file's location."""
+"""Folders of the code and data, resolved from this file's location."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
