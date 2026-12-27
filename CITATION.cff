@@ -4,14 +4,17 @@ title: "Replication material: Score-driven regime-weighted nonparametric density
 authors:
   - family-names: Paudel
     given-names: Usha
+    affiliation: "Department of Management, Samriddhi College, Tribhuvan University"
   - family-names: Regmi
     given-names: Loknath
     affiliation: "Department of Electronics and Computer Engineering, Pulchowk Campus, Institute of Engineering, Tribhuvan University"
     email: lnregmi046@pcampus.edu.np
   - family-names: Paudel
-    given-names: Nabaraj
+    given-names: Nawaraj
+    affiliation: "Central Department of Computer Science and Information Technology, Tribhuvan University"
   - family-names: Panday
     given-names: Sanjeeb Prasad
+    affiliation: "Department of Electronics and Computer Engineering, Pulchowk Campus, Institute of Engineering, Tribhuvan University"
 repository-code: "https://github.com/lnregmi/srne-gdp-growth-south-asia"
 date-released: 2026-12-27
 keywords:
