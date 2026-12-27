@@ -1,4 +1,4 @@
-# Licence of the data and results
+# Licences of the data and the results
 
 * `code/`: MIT licence (see `LICENSE`).
 * `data/processed/`, `results/`, `PROTOCOL.md`: Creative Commons Attribution 4.0
