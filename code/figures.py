@@ -30,8 +30,8 @@ def fig2_simulation(proc):
     for a, lab in zip(ax, "ab"):
         a.set_xticks(x); a.set_xticklabels([names[d] for d in order], rotation=25, ha="right")
         panel_xlabel(a, "Data-generating process", lab)
-    h, l = ax[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="outside upper center", ncols=3)
+    ax[0].legend(loc="upper left", title="Training size", title_fontsize=9)
+    ax[1].legend(loc="lower left", title="Training size", title_fontsize=9)
     return fig
 
 
@@ -56,6 +56,9 @@ def fig3_accuracy(proc):
             a.text(v["max"] + (0.014 if met == "RMSE" else 0.007), i, f"{v['mean']:.3f}", va="center", fontsize=9,
                    color=PAL[m])
         a.set_yticks(range(4)); a.set_yticklabels(order); a.margins(x=0.3, y=0.18); light_grid(a, "x")
+        a.errorbar([], [], xerr=[[], []], fmt="o", color="#4D4D4D", ms=5, capsize=2.5, lw=1.1, mfc="white", mew=1.2,
+                   label="Mean (marker) and range (bar) over five seeds")
+        a.set_ylim(-0.6, 4.1); a.legend(loc="upper right", fontsize=8.5, handlelength=1.4, borderaxespad=0.2)
         panel_xlabel(a, xl, lab)
     nep = ["PE", "NPE", "SRNE", "MEAN10", "AR"]; a = ax[1, 0]
     for i, m in enumerate(nep):
@@ -70,8 +73,9 @@ def fig3_accuracy(proc):
     a.plot(NP.year, NP.y, "-", color="#000000", lw=1.4, label="Realised")
     a.plot(NP.year, NP.AR, "--", color=PAL["AR"], lw=1.0, marker="^", ms=3.6, mfc="white", label="AR")
     a.plot(NP.year, NP.SRNE, "-", color=PAL["SRNE"], lw=1.1, marker="o", ms=3.6, label="SRNE")
-    a.set_ylabel("Real GDP growth [%]"); a.set_ylim(-3.5, 12)
-    a.legend(loc="upper left", ncols=3, columnspacing=0.9)
+    a.fill_between([], [], color=PAL["SHADE"], label="Shock year")
+    a.set_ylabel("Real GDP growth [%]"); a.set_ylim(-3.5, 14)
+    a.legend(loc="upper left", ncols=2, columnspacing=0.9)
     panel_xlabel(a, "Year", "d")
     return fig
 
@@ -102,7 +106,9 @@ def fig4_srne_explanation(proc):
     ax[1].plot(NP.year, NP.y, color="#000000", lw=1.1, marker="o", ms=2.5, label="Realised growth")
     ax[1].plot(NP.year, NP.level_t, color=PAL["SRNE"], lw=1.6, label="Student-$t$ level")
     ax[1].plot(NP.year, NP.level_gauss, color=PAL["GAUSS"], lw=1.3, ls="--", label="Gaussian level")
-    ax[1].set_ylabel("Growth and level [%]"); ax[1].set_ylim(-3.5, 16); ax[1].legend(loc="upper left", fontsize=9)
+    ax[1].fill_between([], [], color=PAL["SHADE"], label="Shock year")
+    ax[1].set_ylabel("Growth and level [%]"); ax[1].set_ylim(-3.5, 17.5)
+    ax[1].legend(loc="upper left", fontsize=8.5, ncols=2, columnspacing=0.8, handlelength=1.5)
     panel_xlabel(ax[1], "Year", "b")
     xs = np.arange(4); mean = E[wc].mean().values; lo = E[wc].quantile(.05).values; hi = E[wc].quantile(.95).values
     ax[2].errorbar(xs, mean, yerr=[mean - lo, hi - mean], fmt="o", color=PAL["SRNE"], ms=5, capsize=3, lw=1.2,
@@ -127,8 +133,12 @@ def fig5_shap_explanation(proc):
              "m2": "Broad money (M2) growth", "y1": "Growth $t-1$", "ind1": "India growth $t-1$",
              "fxdep": "NPR/USD depreciation"}
     fig, ax = plt.subplots(2, 2, figsize=(7.2, 5.0), layout="constrained")
-    ax[0, 0].barh([lab_g.get(k, k) for k in gi.global_feature], gi.global_mean_abs_shap, color=PAL["SRNE"], height=0.65)
-    ax[1, 0].barh([lab_n[k] for k in ni.nepal_feature], ni.nepal_mean_abs_shap, color=PAL["NPE"], height=0.65)
+    ax[0, 0].barh([lab_g.get(k, k) for k in gi.global_feature], gi.global_mean_abs_shap, color=PAL["SRNE"], height=0.65,
+                  label="Random forest, pooled panel")
+    ax[1, 0].barh([lab_n[k] for k in ni.nepal_feature], ni.nepal_mean_abs_shap, color=PAL["NPE"], height=0.65,
+                  label="Random forest, Nepali nowcast")
+    for a in (ax[0, 0], ax[1, 0]):
+        a.legend(loc="lower right")
     for a, lab in ((ax[0, 0], "a"), (ax[1, 0], "c")):
         light_grid(a, "x"); panel_xlabel(a, "Mean |SHAP| [pp]", lab)
     shades = {"y1": ("-", "o", PAL["SRNE"]), "m10": ("--", "s", "#4F7FC9"), "wld1": (":", "^", "#1A1A1A")}
