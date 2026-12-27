@@ -1,7 +1,7 @@
 {
-  "title": "Replication material: Score-driven regime-weighted nonparametric density ensemble for calibrated probabilistic forecasting with application to gross domestic product growth in South Asia",
+  "title": "Code and data for: Score-driven regime-weighted nonparametric density ensemble for calibrated probabilistic forecasting with application to gross domestic product growth in South Asia",
   "upload_type": "software",
-  "description": "Raw data, code and results that rebuild every table and figure of the paper: World Development Indicators panel of 214 economies (1960-2025), Nepal Rastra Bank monthly series, CRU TS rainfall, numbered Python scripts 01-11, out-of-sample forecasts and a check script that compares every rebuilt number with the manuscript.",
+  "description": "Code and data that reproduce every table and figure of the paper 'Score-driven regime-weighted nonparametric density ensemble for calibrated probabilistic forecasting with application to gross domestic product growth in South Asia' (U. Paudel, L. Regmi, N. Paudel, S. P. Panday). Contents: raw data (World Bank WDI for 214 economies 1960-2025, Nepal Rastra Bank monthly series, CRU TS rainfall), numbered Python scripts 01-11, processed data (country panel, out-of-sample forecasts, summary tables), and the paper's tables and figures. The script 10_check.py compares every rebuilt number with the manuscript.",
   "creators": [
     {
       "name": "Paudel, Usha",
@@ -34,4 +34,3 @@
   "license": "MIT",
   "access_right": "open"
 }
-
