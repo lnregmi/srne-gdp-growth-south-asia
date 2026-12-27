@@ -1,8 +1,6 @@
-# Score-driven regime-weighted nonparametric density ensemble learning for calibrated and explainable gross domestic product growth forecasting in South Asia
+# Score-driven regime-weighted nonparametric density ensemble for calibrated probabilistic forecasting with application to gross domestic product growth in South Asia
 
-Replication material for the paper *Score-driven regime-weighted nonparametric
-density ensemble learning for calibrated and explainable gross domestic product
-growth forecasting in South Asia*.
+Replication material for the paper *Score-driven regime-weighted nonparametric density ensemble for calibrated probabilistic forecasting with application to gross domestic product growth in South Asia*.
 
 The study forecasts annual real GDP growth of 214 economies over 2000–2025 in
 expanding windows, with six South Asian economies (Nepal, India, Bangladesh,

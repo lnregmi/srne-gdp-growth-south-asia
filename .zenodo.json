@@ -1,5 +1,5 @@
 {
-  "title": "Replication material: Score-driven regime-weighted nonparametric density ensemble learning for calibrated and explainable gross domestic product growth forecasting in South Asia",
+  "title": "Replication material: Score-driven regime-weighted nonparametric density ensemble for calibrated probabilistic forecasting with application to gross domestic product growth in South Asia",
   "upload_type": "software",
   "description": "Raw data, code and results that rebuild every table and figure of the paper: World Development Indicators panel of 214 economies (1960-2025), Nepal Rastra Bank monthly series, CRU TS rainfall, numbered Python scripts 01-11, out-of-sample forecasts and a check script that compares every rebuilt number with the manuscript.",
   "creators": [
