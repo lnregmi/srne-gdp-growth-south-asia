@@ -1,6 +1,6 @@
-# SRNE: replication material
+# Code and data for the SRNE paper
 
-Code and data that reproduce every table and figure of
+This repository contains the code and data that reproduce every table and figure of
 
 > U. Paudel, L. Regmi, N. Paudel, S. P. Panday. *Score-driven regime-weighted nonparametric
 > density ensemble for calibrated probabilistic forecasting with application to gross domestic
