@@ -16,6 +16,7 @@ authors:
     given-names: Sanjeeb Prasad
     affiliation: "Department of Electronics and Computer Engineering, Pulchowk Campus, Institute of Engineering, Tribhuvan University"
 repository-code: "https://github.com/lnregmi/srne-gdp-growth-south-asia"
+license: MIT
 date-released: 2026-12-27
 keywords:
   - GDP growth forecasting

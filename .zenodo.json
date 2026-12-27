@@ -1,0 +1,14 @@
+{
+  "title": "Replication material: Score-driven regime-weighted nonparametric density ensemble learning for calibrated and explainable gross domestic product growth forecasting in South Asia",
+  "upload_type": "software",
+  "description": "Raw data, code and results that rebuild every table and figure of the paper: World Development Indicators panel of 214 economies (1960-2025), Nepal Rastra Bank monthly series, CRU TS rainfall, numbered Python scripts 01-11, out-of-sample forecasts and a check script that compares every rebuilt number with the manuscript.",
+  "creators": [
+    {"name": "Paudel, Usha", "affiliation": "Department of Management, Samriddhi College, Tribhuvan University"},
+    {"name": "Regmi, Loknath", "affiliation": "Department of Electronics and Computer Engineering, Pulchowk Campus, Institute of Engineering, Tribhuvan University"},
+    {"name": "Paudel, Nawaraj", "affiliation": "Central Department of Computer Science and Information Technology, Tribhuvan University"},
+    {"name": "Panday, Sanjeeb Prasad", "affiliation": "Department of Electronics and Computer Engineering, Pulchowk Campus, Institute of Engineering, Tribhuvan University"}
+  ],
+  "keywords": ["GDP growth forecasting", "ensemble learning", "random forest", "score-driven model", "density forecasting", "forecast combination", "explainability", "South Asia", "Nepal"],
+  "license": "MIT",
+  "access_right": "open"
+}

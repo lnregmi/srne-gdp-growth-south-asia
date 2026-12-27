@@ -97,10 +97,8 @@ The manuscript. Everything needed to rebuild its numbers is here.
 
 ## Licence
 
-No licence is set yet. Add one before making the repository public, and read
-`data/raw/README.md` first: the raw files are redistributed from the World Bank,
-Nepal Rastra Bank and the Climatic Research Unit, whose terms govern them and may
-differ from the licence covering the code.
+Code: MIT (`LICENSE`). Processed data, results and protocol: CC BY 4.0. Raw files keep
+the terms of their publishers. Details in `LICENSE-DATA.md` and `data/raw/README.md`.
 
 ## Citation
 
