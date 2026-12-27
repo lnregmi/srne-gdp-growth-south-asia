@@ -1,4 +1,4 @@
-# Raw data
+# Raw data (source files)
 
 Files as downloaded, unmodified. The scripts read them from this folder.
 
