@@ -1,4 +1,3 @@
-<!-- Protocol of the study -->
 # Analysis protocol (fixed before the confirmatory runs, 2026-12-25)
 
 All settings below are fixed before any of the runs they govern. Anything not listed here, or changed later, is reported as exploratory.
