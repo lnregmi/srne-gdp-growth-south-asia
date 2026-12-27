@@ -1,4 +1,4 @@
-# code
+# code (scripts to reproduce the results)
 
 Numbered scripts `01`–`11` run the analysis in order (see the top-level README).
 The modules they import: `global_panel.py` (panel and learners), `rq6_srne.py` (SRNE),
