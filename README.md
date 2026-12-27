@@ -1,4 +1,4 @@
-# SRNE: code and data to reproduce the paper
+# SRNE: replication material
 
 Code and data that reproduce every table and figure of
 
