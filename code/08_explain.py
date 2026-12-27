@@ -3,7 +3,7 @@
 Fig. 4: score weight of the Student-t level, Student-t against Gaussian level of Nepal, regime weights.
 Fig. 5: Shapley attribution (SHAP) and partial dependence of the random forest on the pooled panel
         and of the random forest of the six-month Nepali nowcast.
-Writes data/processed/score_weights.csv, table_explain_*.csv, table26/27, pd_curves.csv and results/figures/fig4, fig5
+Writes data/processed/score_weights.csv, table_explain_*.csv, table26/27, pd_curves.csv and results/figures/fig4, fig5 (PDF)
 (drawn by figures.py).
 """
 import os, sys, pickle
@@ -101,4 +101,4 @@ pd.concat(rows, ignore_index=True).to_csv(os.path.join(PROC, "pd_curves.csv"), i
 import figures
 apply_style()
 for fn, name in ((figures.fig4_srne_explanation, "fig4_srne_explanation"), (figures.fig5_shap_explanation, "fig5_shap_explanation")):
-    fig = fn(PROC); fig.savefig(os.path.join(FIG, name + ".png")); plt.close(fig)
+    fig = fn(PROC); fig.savefig(os.path.join(FIG, name + ".pdf")); plt.close(fig)

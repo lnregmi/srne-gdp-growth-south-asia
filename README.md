@@ -19,7 +19,7 @@ data/raw/          source files as published (World Bank, Nepal Rastra Bank, CRU
 data/processed/    the panel, the out-of-sample forecasts and the work tables derived from them
 code/              numbered scripts which rebuild the panel, the forecasts, the tests and the figures
 results/tables/    the tables of the paper, numbered as in the manuscript, as CSV
-results/figures/   the figures of the paper, as PNG
+results/figures/   the figures of the paper, as PDF (vector)
 exploratory/       scripts of the exploratory variants listed in the paper's Appendix A
 PROTOCOL.md        the analysis protocol, written before the confirmatory runs
 ```
@@ -53,14 +53,14 @@ an earlier run.
 |---|---|---|
 | Table 1, predictors | `01_build_panel.py`, `global_panel.py` | `data/processed/global_panel_wdi2025.csv` |
 | Table 2, learner settings | `global_panel.py` (`fit_predict`) | settings in the code |
-| Table 3, Fig. 2, simulation | `02_simulation.py`, `sim.py` | `table3_simulation.csv`, `fig2_simulation.png` |
+| Table 3, Fig. 2, simulation | `02_simulation.py`, `sim.py` | `table3_simulation.csv`, `fig2_simulation.pdf` |
 | Table 4, split check | `03_split_check_nigeria.py`, `rq5_adewale.py` | `table4_split_nigeria.csv` |
 | Table 5, pooled ensembles | `04_pooled_ensembles.py`, `05_evaluate_pooled.py` | `table5_pooled_ensembles.csv` |
 | Eqs. (3)–(17), SRNE | `rq6_srne.py` | `data/processed/srne_forecasts*.csv` |
-| Tables 6–9, Fig. 3 | `06_srne.py`, `09_paper_tables.py` | `table6`–`table9`, `fig3_accuracy.png` |
+| Tables 6–9, Fig. 3 | `06_srne.py`, `09_paper_tables.py` | `table6`–`table9`, `fig3_accuracy.pdf` |
 | Section 3.6, Nepal and SPA test | `07_nepal.py`, `rq3`, `rq7`, `rq8`, `rq9` | `nepal_spa_test.csv` |
-| Fig. 4, explanation of SRNE | `08_explain.py` | `fig4_srne_explanation.png`, `explain_*.csv` |
-| Fig. 5, SHAP and partial dependence | `08_explain.py` | `fig5_shap_explanation.png`, `shap_*.csv` |
+| Fig. 4, explanation of SRNE | `08_explain.py` | `fig4_srne_explanation.pdf`, `explain_*.csv` |
+| Fig. 5, SHAP and partial dependence | `08_explain.py` | `fig5_shap_explanation.pdf`, `shap_*.csv` |
 | Appendix A, variant log | `exploratory/`, `PROTOCOL.md` | `tableA1_variant_log.csv` |
 
 Fig. 1 is a diagram drawn in the manuscript source and has no script.

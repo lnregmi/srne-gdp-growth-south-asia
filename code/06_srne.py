@@ -6,7 +6,7 @@ regime weights, the regime-conditional densities, the scores and the tests.
 Pass --reuse-stage1 to keep data/processed/srne_stage1*.csv from an earlier run.
 
 Writes data/processed/srne_forecasts.csv (seed 0), srne_forecasts_seed{1..4}.csv, table31-33 per seed,
-table40_srne_seed_robustness.csv, table41_srne_by_country.csv and results/figures/fig3_accuracy.png.
+table40_srne_seed_robustness.csv, table41_srne_by_country.csv and results/figures/fig3_accuracy.pdf.
 """
 import os, sys, subprocess
 import numpy as np, pandas as pd
@@ -54,4 +54,4 @@ pd.DataFrame(rows).set_index("country").to_csv(os.path.join(PROC, "table41_srne_
 # ---- Fig. 3 (drawn by figures.py)
 import figures
 apply_style()
-fig = figures.fig3_accuracy(PROC); fig.savefig(os.path.join(FIG, "fig3_accuracy.png")); plt.close(fig)
+fig = figures.fig3_accuracy(PROC); fig.savefig(os.path.join(FIG, "fig3_accuracy.pdf")); plt.close(fig)

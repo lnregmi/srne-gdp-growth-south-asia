@@ -1,7 +1,7 @@
 """02 - Simulation of Section 2.11: NPE against PE under five known processes (Table 3, Fig. 2).
 
 5 processes x 3 training sizes x 200 replications = 3,000 fits (about 15 min on 2 cores).
-Writes data/processed/sim_results.csv, data/processed/table21_simulation.csv, results/figures/fig2_simulation.png
+Writes data/processed/sim_results.csv, data/processed/table21_simulation.csv, results/figures/fig2_simulation.pdf
 """
 import os, sys
 import numpy as np, pandas as pd
@@ -29,4 +29,4 @@ print(T.round(3).to_string(index=False))
 
 import figures
 apply_style()
-fig = figures.fig2_simulation(PROC); fig.savefig(os.path.join(FIG, "fig2_simulation.png")); plt.close(fig)
+fig = figures.fig2_simulation(PROC); fig.savefig(os.path.join(FIG, "fig2_simulation.pdf")); plt.close(fig)
