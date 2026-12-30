@@ -1,0 +1,8 @@
+Sample,Benchmark,p squared error,p CRPS
+South Asia,PE,0.106-0.145,0.009-0.017
+South Asia,NPE,0.038-0.060,0.005-0.010
+South Asia,AR,0.032-0.035,0.000-0.000
+South Asia,GAS_PE,0.163,0.031
+All economies,PE,0.157,0.004
+All economies,NPE,0.181,0.357
+All economies,AR,0.000,0.000
